@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parametric-variants-server"
+version = "0.1.0"
+description = "Parametric 3D Variants API server"
+authors = [{name = "TBDA"}]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.23",
+  "pydantic>=2.4",
+  "python-dotenv>=1.0",
+  "httpx>=0.27",
+  "aiofiles>=23.2",
+  "slowapi>=0.1.9",
+  "numpy>=1.24.0",
+  "trimesh>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+]
+
+[tool.uvicorn]
+factory = false
+host = "0.0.0.0"
+port = 8787
+reload = true
+app = "app.main:app"

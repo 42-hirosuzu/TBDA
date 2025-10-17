@@ -1,0 +1,14 @@
+# Cabinet.gh - Sample Grasshopper Definition
+# This is a placeholder file for the cabinet definition
+# In a real implementation, this would be a Grasshopper (.gh) file
+
+# Parameters:
+# - length: Number slider (300-2000mm, default: 1200mm)
+# - width: Number slider (200-900mm, default: 500mm)  
+# - height: Number slider (300-1200mm, default: 720mm)
+
+# Output:
+# - GLB mesh file for three.js rendering
+
+# Note: This is a text placeholder. 
+# Actual Grasshopper files are binary and created in Rhino/Grasshopper.

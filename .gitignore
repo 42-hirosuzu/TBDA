@@ -1,0 +1,164 @@
+# Parametric 3D Variants
+# Browser slider → REST API → Grasshopper → GLB → three.js rendering
+
+# Environment files
+.env
+server/.env
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+.venv2/
+.venv3/
+venv/
+ENV/
+env/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vuepress/dist/
+.serverless/
+.fusebox/
+
+# Cache
+.cache/
+.parcel-cache/
+client/.vite/
+client/.rollup.cache/
+client/.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test results
+test-results/
+coverage/
+.nyc_output/
+playwright-report/
+playwright/.cache/
+ms-playwright/
+
+# Logs
+logs/*.txt
+logs/*.log
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Binary files (large files)
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.stl
+*.3dm
+*.rhino
+
+# Media files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.ogg
+
+# Archive files
+*.zip
+*.7z
+*.tar
+*.gz
+*.xz
+*.bz2
+*.pdf
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Minified files
+*.min.js
+*.min.css
+*.map
+
+# Project specific
+assets/cache/
+gh/*.gh
+gh/*.3dm
+gh/*.rhino
+
+# Generated snapshots
+merged.txt
+ai_snapshot_*.md
