@@ -1,89 +1,22 @@
-# ==========================================
-# snapshot.exclude  (AI向けスナップショット用)
-# - 1行=1パターン
-# - 末尾が "/" の行 → ディレクトリとして find -prune
-# - それ以外の行 → grep -E の正規表現として除外
-# - コメント行(#) と空行は無視
-# ==========================================
-
-# --- バージョン管理/ログ/一時 ---
+# --- Full Visibility (minimal ignore) ---
 .git/
-logs/
-.*.log$
-.*.tmp$
-.*.temp$
-\.tmp/
-\.temp/
-.*~$
-\.swp$
-\.swo$
-desktop\.ini$
-Thumbs\.db$
-\.DS_Store$
+.git/**
 
-# --- Node/フロント生成物・キャッシュ ---
 node_modules/
+**/node_modules/**
+
 dist/
 build/
 out/
-\.cache/
-\.parcel-cache/
-.next/
-\.nuxt/
-client/\.vite/
-client/\.rollup\.cache/
-client/\.cache/
-client/test-results/
-playwright-report/
-playwright/\.cache/
-ms-playwright/
+.cache/
+.vite/
+coverage/
 
-# --- Python/仮想環境・キャッシュ・ビルド ---
-__pycache__/
-.*\.py[cod]$
-.*\$py\.class$
-.*\.so$
-\.venv/
-\.venv2/
-\.venv3/
-venv/
-ENV/
-env/
-server/\.pytest_cache/
-server/\.mypy_cache/
-server/\.ruff_cache/
-server/\.cache/
-server/Lib/
-server/Include/
-server/Scripts/
-.*\.egg-info/
+.venv/
+**/__pycache__/**
 
-# --- OS/IDE ---
-\.vscode/
-\.idea/
-
-# --- バイナリ/メディア（本文は不要） ---
-.*\.(glb|gltf|fbx|obj|stl)$
-.*\.(png|jpg|jpeg|gif|webp|svg)$
-.*\.(mp4|mov|avi|mkv|wav|mp3|ogg)$
-.*\.(zip|7z|tar|gz|xz|bz2)$
-.*\.pdf$
-
-# --- ロック/最小化/マップ（本文は不要）---
-package-lock\.json$
-yarn\.lock$
-pnpm-lock\.yaml$
-.*\.min\.js$
-.*\.min\.css$
-.*\.map$
-
-# --- プロジェクト固有（大物/ノイズ） ---
-assets/
-public/
-client/public/
-gh/
-
-# --- 生成されるスナップショット/マージ出力（自己参照防止） ---
-^merged\.txt$
-^ai_snapshot_.*\.md$
-
+.DS_Store
+Thumbs.db
+*.log
+*.lock
+*.tmp

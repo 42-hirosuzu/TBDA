@@ -1,0 +1,12 @@
+pyproject.toml
+app/__init__.py
+app/compute_client.py
+app/main.py
+app/store.py
+app/utils.py
+parametric_variants_server.egg-info/PKG-INFO
+parametric_variants_server.egg-info/SOURCES.txt
+parametric_variants_server.egg-info/dependency_links.txt
+parametric_variants_server.egg-info/requires.txt
+parametric_variants_server.egg-info/top_level.txt
+tests/test_api.py

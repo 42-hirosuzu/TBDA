@@ -1,0 +1,45 @@
+=== TBDA Web Project Profile Snapshot ===
+Profile: default
+Timestamp: 20251017_111416
+Date: Fri Oct 17 11:14:16 JST 2025
+
+=== System Information ===
+Linux w2303011 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+
+=== Python Environment ===
+Python not found
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+
+=== Node.js Environment ===
+v18.19.1
+9.2.0
+
+=== Docker Environment ===
+Docker version 28.3.2, build 578ccf6
+Docker Compose version v2.38.2
+
+=== Project Structure ===
+./.venv/lib/python3.12/site-packages/annotated_types/test_cases.py
+./.venv/lib/python3.12/site-packages/annotated_types/__init__.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_eventloop.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_resources.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_sockets.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_streams.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_subprocesses.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_tasks.py
+./.venv/lib/python3.12/site-packages/anyio/abc/_testing.py
+./.venv/lib/python3.12/site-packages/anyio/abc/__init__.py
+./.venv/lib/python3.12/site-packages/anyio/from_thread.py
+./.venv/lib/python3.12/site-packages/anyio/lowlevel.py
+./.venv/lib/python3.12/site-packages/anyio/pytest_plugin.py
+./.venv/lib/python3.12/site-packages/anyio/streams/buffered.py
+./.venv/lib/python3.12/site-packages/anyio/streams/file.py
+./.venv/lib/python3.12/site-packages/anyio/streams/memory.py
+./.venv/lib/python3.12/site-packages/anyio/streams/stapled.py
+./.venv/lib/python3.12/site-packages/anyio/streams/text.py
+./.venv/lib/python3.12/site-packages/anyio/streams/tls.py
+./.venv/lib/python3.12/site-packages/anyio/streams/__init__.py
+
+=== Git Status ===
+Not a git repository
+
