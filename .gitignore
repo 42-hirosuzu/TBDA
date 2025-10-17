@@ -68,6 +68,10 @@ client/.cache/
 .mypy_cache/
 .ruff_cache/
 
+# Vite temporary files
+*.timestamp-*
+*.mjs
+
 # Test results
 test-results/
 coverage/
