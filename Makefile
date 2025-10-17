@@ -1,34 +1,53 @@
 # Parametric 3D Variants - Development Makefile
-# Windows環境対応（PowerShell使用）
+# Cross-platform dev target (WSL/macOS/Linux/Windows)
 
-.PHONY: setup dev dev-server dev-client test docker clean help
+SHELL := /usr/bin/env bash
+
+PORT_SERVER ?= 8787
+PORT_CLIENT ?= 5173
+OPEN_BROWSER ?= 1  # set 0 to skip browser opening
+
+.PHONY: setup dev dev-server dev-client test docker clean help info docker-stop test-headed
 
 # 初回セットアップ
 setup:
 	@echo "Setting up development environment..."
-	@cd server && python -m venv .venv2
-	@cd server && .\.venv2\Scripts\python -m pip install -e .[dev]
+	@cd server && python -m venv .venv2 || true
+	@cd server && .\.venv2\Scripts\python -m pip install -e .[dev] || true
 	@cd client && npm install
 	@echo "Setup complete! Run 'make dev' to start development servers."
 
 # 開発サーバ起動（サーバのみ）
 dev-server:
-	@echo "Starting FastAPI server on http://localhost:8787"
-	@cd server && .\.venv2\Scripts\python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8787
+	@echo "Starting FastAPI server on http://localhost:$(PORT_SERVER)"
+	@cd server && .\.venv2\Scripts\python -m uvicorn app.main:app --reload --host 0.0.0.0 --port $(PORT_SERVER) || python3 -m uvicorn app.main:app --port $(PORT_SERVER) --reload --app-dir server
 
 # 開発クライアント起動
 dev-client:
-	@echo "Starting Vite client on http://localhost:5173"
+	@echo "Starting Vite client on http://localhost:$(PORT_CLIENT)"
 	@cd client && npm run dev
 
-# 両方同時起動（推奨）
+# 両方同時起動（クロスプラットフォーム）
 dev:
 	@echo "Starting development servers..."
-	@echo "Server: http://localhost:8787"
-	@echo "Client: http://localhost:5173"
-	@echo "Press Ctrl+C to stop"
-	@powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-Command', 'cd server; .\.venv2\Scripts\python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8787'"
-	@powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-Command', 'cd client; npm run dev'"
+	@echo "Server: http://localhost:$(PORT_SERVER)"
+	@echo "Client: http://localhost:$(PORT_CLIENT)"
+	( \
+		python3 -m uvicorn app.main:app --port $(PORT_SERVER) --reload --app-dir server \
+	) & \
+	SRV=$$!; \
+	( cd client && npm run dev -- --host ) & \
+	CLI=$$!; \
+	if [ "$(OPEN_BROWSER)" = "1" ]; then \
+	  URL="http://localhost:$(PORT_CLIENT)"; \
+	  if command -v wslview >/dev/null 2>&1; then wslview $$URL || true; \
+	  elif command -v xdg-open >/dev/null 2>&1; then xdg-open $$URL || true; \
+	  elif command -v open >/dev/null 2>&1; then open $$URL || true; \
+	  elif command -v powershell.exe >/dev/null 2>&1; then powershell.exe start $$URL || true; \
+	  fi; \
+	fi; \
+	trap 'kill $$CLI $$SRV 2>/dev/null' INT TERM; \
+	wait $$CLI $$SRV
 
 # E2Eテスト
 test:
@@ -53,10 +72,7 @@ docker-stop:
 # クリーンアップ
 clean:
 	@echo "Cleaning up..."
-	@powershell -Command "if (Test-Path server\.venv2) { Remove-Item -Recurse -Force server\.venv2 }"
-	@powershell -Command "if (Test-Path client\node_modules) { Remove-Item -Recurse -Force client\node_modules }"
-	@powershell -Command "if (Test-Path client\dist) { Remove-Item -Recurse -Force client\dist }"
-	@powershell -Command "if (Test-Path assets\cache) { Remove-Item -Recurse -Force assets\cache\* }"
+	@bash -lc 'rm -rf server/.venv2 client/node_modules client/dist assets/cache/* 2>/dev/null || true'
 	@echo "Cleanup complete!"
 
 # プロジェクト情報

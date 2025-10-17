@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
-const API = (import.meta as any).env.VITE_API || 'http://localhost:8787'
+const API = (import.meta as any).env.VITE_API ?? `${location.protocol}//${location.hostname}:8787`
 const defId = 'cabinet'
 
 const log = (msg: string) => {
@@ -9,10 +9,17 @@ const log = (msg: string) => {
   el.textContent = msg
 }
 
+async function toJSON(r: Response) {
+  try { return await r.json() } catch {
+    const t = await r.text();
+    throw new Error(`Bad JSON: ${r.url} status=${r.status} body≈${t.slice(0,120)}`)
+  }
+}
+
 async function getParams() {
   const r = await fetch(`${API}/definitions/${defId}/parameters`)
   if (!r.ok) throw new Error('param schema failed')
-  return r.json()
+  return toJSON(r)
 }
 
 function buildSliders(schema: any, onChange: (p: Record<string,number>)=>void) {
@@ -30,9 +37,9 @@ function buildSliders(schema: any, onChange: (p: Record<string,number>)=>void) {
     val.style.display = 'inline-block'
     val.style.textAlign = 'right'
     const input = document.createElement('input')
-    input.type = 'range'; input.min = s.min; input.max = s.max; input.step = s.step; input.value = s.default
+    input.type = 'range'; (input as any).min = s.min; (input as any).max = s.max; (input as any).step = s.step; (input as any).value = s.default
     input.oninput = () => {
-      p[s.name] = Number(input.value); val.textContent = input.value
+      p[s.name] = Number((input as any).value); val.textContent = (input as any).value
       debounced(onChange)(p)
     }
     wrap.append(label, val, input)
@@ -80,10 +87,10 @@ async function createVariant(params: Record<string,number>) {
     body: JSON.stringify({ parameters: params, format: 'glb' })
   })
   if (r.status === 202) {
-    const j = await r.json()
+    const j = await toJSON(r)
     return await pollVariant(j.variantId)
   } else {
-    const j = await r.json()
+    const j = await toJSON(r)
     return j
   }
 }
@@ -91,7 +98,7 @@ async function createVariant(params: Record<string,number>) {
 async function pollVariant(id: string) {
   for (let i=0;i<60;i++){
     const r = await fetch(`${API}/variants/${id}`)
-    const j = await r.json()
+    const j = await toJSON(r)
     if (j.state === 'completed') return j
     await new Promise(s=>setTimeout(s, 500))
   }
@@ -106,7 +113,7 @@ async function loadMesh(url: string) {
       scene.add(current!)
       log('done')
       resolve()
-    }, undefined, reject)
+    }, undefined, (e) => { console.error(e); reject(e) })
   })
 }
 
@@ -115,6 +122,6 @@ getParams().then(schema => {
     try {
       const { links } = await createVariant(p)
       await loadMesh(links.mesh)
-    } catch (e:any) { log(e.message || String(e)) }
+    } catch (e:any) { log(e?.message || String(e)) }
   })
-})
+}).catch(e => log(e?.message || String(e)))
