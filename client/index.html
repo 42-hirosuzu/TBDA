@@ -5,10 +5,25 @@
     <title>Param 3D Viewer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <style>
-      body { margin: 0; font-family: system-ui, sans-serif; }
-      #ui { position: fixed; top: 10px; left: 10px; background: #fff8; padding: 12px; border-radius: 8px; }
-      #log { font-size: 12px; color: #555; }
-      canvas { display: block; }
+      html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; }
+      body { position: relative; overflow: hidden; }
+      #ui {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        background: rgba(255, 255, 255, 0.88);
+        padding: 12px 16px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 10;
+        max-width: 280px;
+      }
+      #log { font-size: 12px; color: #555; margin-top: 8px; }
+      canvas {
+        position: fixed;
+        inset: 0;
+        display: block;
+      }
     </style>
   </head>
   <body>
