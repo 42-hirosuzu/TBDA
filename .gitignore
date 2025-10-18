@@ -1,23 +1,23 @@
-# # Parametric 3D Variants
-# # Browser slider → REST API → Grasshopper → GLB → three.js rendering
+# Parametric 3D Variants
+# Browser slider → REST API → Grasshopper → GLB → three.js rendering
 
-# # Environment files
-# .env
-# server/.env
-# *.env.local
-# *.env.development.local
-# *.env.test.local
-# *.env.production.local
+# Environment files
+.env
+server/.env
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
 
-# # Python
-# __pycache__/
-# *.py[cod]
-# *$py.class
-# *.so
-# .Python
-# build/
-# develop-eggs/
-# dist/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
 # downloads/
 # eggs/
 # .eggs/
